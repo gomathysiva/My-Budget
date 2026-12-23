@@ -1,0 +1,301 @@
+<head> 
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon.png">
+</head>
+
+   
+<body>
+    <div class="app-container">
+        <div id="login-screen" class="card" style="margin-top: 40px;">
+        <h3>🔐 Welcome Back</h3>
+        <input type="text" id="login-user" placeholder="Username">
+        <input type="password" id="login-pass" placeholder="Password">
+        <label style="font-size: 13px; display: block; margin-bottom: 10px;">
+             <input type="checkbox" id="toggle-pass"> Show Password
+        </label>
+        <label style="font-size: 13px; display: block; margin-bottom: 10px;">
+            <input type="checkbox" id="remember-me"> Remember Me
+        </label>
+        <button id="login-btn" class="entry-button">Login</button>
+        <p style="font-size: 12px; color: #64748b;">Default: admin / 1234</p>
+        <p id="forgot-pass-link" style="font-size: 13px; color: #2563eb; cursor: pointer; text-decoration: underline;">
+    Forgot Password?
+</p>
+
+<!-- Password Recovery Box (Click panna mattum open aagum) -->
+<div id="recovery-box" style="display: none; border-top: 1px solid #cbd5e1; padding-top: 12px; margin-top: 10px;">
+    <input type="text" id="rec-email" placeholder="Enter Registered Email ID">
+    <input type="text" id="rec-answer" placeholder="Enter Security Answer">
+    <button id="recover-btn" style="background-color: #2563eb;">Verify & Show Password</button>
+</div>
+    </div>
+        <div id="home-screen" style="display: none;">
+            <div id="my-budget-card" class="card">
+                <h3>My Budget</h3>
+                <div id="month-summary" style="display:none;">
+                    <p>Income   <span id ="sum-income">0</span></p>
+                    <p>Expense  <span id ="sum-expense">0</span></p>
+                    <p>Invest   <span id="sum-invest">0</span></p>
+                </div>
+            </div>
+            <div class="card">
+                <h3> Available Balance<p id="balance-display">0</p></h3>
+            </div>
+            <button id="new-entry-btn" class="entry-button">New Entry</button>
+            <div class="card">
+                <h3>Todays Expense <ul id="today-expense-list"></ul></h3>
+             </div>
+                <div class="card" style="text-align: left;">
+                    <h3>🔔 Remind Me</h3>
+                    <div style="display: flex; gap: 5px; margin-bottom: 10px;">
+                            <input type="text" id="rem-title" placeholder="Bill / RD / Chit Name">
+                            <input type="date" id="rem-date">
+                    </div>
+                    <button id="add-rem-btn">Set Reminder</button>
+                    <ul id="reminder-list" style="margin-top: 10px; padding-left: 18px;"></ul>
+                </div>
+        
+        </div>
+
+
+        <div id="entry-screen" style="display: none;">
+            <p id="status-msg" style="color: green;text-align: center;"></p>
+            <select id="entry-type-select">
+                <option value=" ">Select type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+                <option value="invest">Invest</option>
+            </select>
+            <div id="income-form" style="display: none;">
+                <select id="inc-type">
+                     <option value=" ">Select type</option>
+                    <option value="Siva">Siva</option>
+                    <option value="Gomathy">GOMATHY</option>
+                    <option value="Cell phone">cell phone</option>
+                </select>
+                <select id="inc-mode">
+                    <option value="upi">UPI</option>
+                    <option value="cash">Cash</option>
+                    <option value="bank transfer">Bank transfer</option>
+                </select>
+                <input type="number" id="inc-amount" placeholder="Amount">
+                <input type="date" id="inc-date">
+                <select id="inc-account">
+                    <option value="SBI">SBI</option>
+                    <option value="CUB">CUB</option>
+                    <option value="HDFC">HDFC</option>
+                </select>
+                <button id="save-income-btn">Save Button</button>
+            </div>
+
+
+            <div id="expense-form" style="display: none;">
+                
+                <input type="date" id="exp-date">
+                <input type="number" id="exp-amount" placeholder="Amount">
+                <input type="text" id="exp-desc" placeholder="Description">
+                <select id="exp-catagory">
+                    <option value="Grocery">Grocery</option>
+                    <option value="Milk">Milk</option>
+                    <option value="Non veg">Non veg</option>
+                    <option value="petrol">petrol</option>
+                    <option value="bills">bills</option>
+                    <option value="silambam">silambam</option>
+                </select>
+                
+                    <select id="exp-account">
+                        <option value="SBI">SBI</option>
+                        <option value="CUB">CUB</option>
+                        <option value="HDFC">HDFC</option>
+                        <option value="Cash">Cash</option>
+                </select>
+                    
+                <button id="save-expense-btn"> Save Expense</button>
+            </div>
+
+
+
+            <div id="invest-form" style="display: none;">
+                <input type="date" id="invest-date">
+                <select id="invest-type">
+                   
+                     <option value="RD">RD</option>
+                    <option value="Gold Chit">Gold Chit</option>
+                    <option value="Stock">Stock</option>
+                    <option value="fund">fund</option>
+                    <option value="bond">bond</option>
+                    <option value="interst">interst</option>
+                </select>
+                 <input type="text" id="invest-desc" placeholder="Description/Scheme Name">
+                <input type="number" id="invest-amount" placeholder="Amount">
+                <select id="invest-account">
+                     <option value="SBI">SBI</option>
+                    <option value="CUB">CUB</option>
+                    <option value="HDFC">HDFC</option>
+                </select>
+                <button id="save-invest-btn">Save Invest</button>
+            </div>
+        </div>
+
+        
+        <div id="budget-screen" style="display: none;">
+            <h3>All Transactions</h3>
+            <input type="month" id="month-filter" style="margin-bottom: 10px;">
+            <div class="filter-tabs">
+                <button class=" filter-btn" data-type="all">ALL</button>
+                <button class="filter-btn" data-type="income">Income</button>
+                <button class="filter-btn" data-type="expense">Expense</button>
+                <button class="filter-btn" data-type="invest">Invest</button>
+                
+            </div>
+             <ul id="all-entries-list"></ul>
+            
+            
+        </div>
+        <div id="analysis-screen" style="display: none;">
+          
+            <div class="filter-tabs">
+                <button class="analysis-btn" data-target="exp-analysis-box"> Expense Analysis</button>
+                <button class="analysis-btn" data-target="inc-analysis-box">Income Status</button>
+                <button class="analysis-btn" data-target="inv-analysis-box">Invest Status</button>
+                <button class="analysis-btn" data-target="bank-analysis-box">Bank</button>
+            </div>
+            <div id="exp-analysis-box">
+                <div id="category-bars-container"></div>
+                <div style="display:flex;" gap:5px ; margin-bottom :10px;>
+                    <input type = "text" id="new-exp-cat" placeholder="New Expense Category">
+                    <button id="add-exp-cat-btn" style="width: auto;">+Add</button>
+                </div>
+                <h4> Expense Details</h4>
+                <ul id="analysis-expense-list"></ul>
+                <select id="limit-cat">
+                     <option value="Grocery">Grocery</option>
+                    <option value="Milk">Milk</option>
+                    <option value="Non veg">Non veg</option>
+                    
+                </select>
+                <input type="number" id="cat-limit-input" placeholder="Set limit">
+                <button id="save-limit-btn">Set</button>
+                <canvas id="expense-chart"></canvas>
+            </div>
+            <div id="inc-analysis-box" style="display: none;">
+                <div style="display: flex;" gap:5px; margin-top :10px;>
+                    <input type="text" id="new-inc-item" placeholder="New Income Source">
+                    <button id="add-inc-btn" style="width:auto">+Add</button>
+                </div>
+                <h4> Monthly Income Checklist</h4>
+                <ul id="inc-checklist" style="list-style: none; padding: 0%;">
+                    <li><input type="checkbox"> SIVA<button onclick="deleteListItem(this, 'inc-type')" style="width:auto; background:#ef4444; padding:1px 6px; font-size:11px; float:right;">X</button></li>
+                    <li><input type="checkbox">GOMATHY<button onclick="deleteListItem(this, 'inc-type')" style="width:auto; background:#ef4444; padding:1px 6px; font-size:11px; float:right;">X</button></li>
+                    <li><input type="checkbox">Cell phone<button onclick="deleteListItem(this, 'inc-type')" style="width:auto; background:#ef4444; padding:1px 6px; font-size:11px; float:right;">X</button></li>
+                </ul>
+            </div>
+            <div id="inv-analysis-box" style="display: none;">
+                <div style="display: flex; gap:5px; margin-top: 10px;">
+                    <input type="text" id="new-inv-item" placeholder="New Invest Scheme">
+                    <button id="add-inv-btn" style="width: auto;"> + Add </button>
+                </div>
+                
+                <h4> Monthly Investment list</h4>
+                <ul id="inv-checklist" style="list-style: none; padding: 0%;">
+                    <li><input type="checkbox">RD<button onclick="deleteListItem(this, 'inc-type')" style="width:auto; background:#ef4444; padding:1px 6px; font-size:11px; float:right;">X</button></li>
+                     <li><input type="checkbox">Gold Chit<button onclick="deleteListItem(this, 'inc-type')" style="width:auto; background:#ef4444; padding:1px 6px; font-size:11px; float:right;">X</button></li>
+                      <li><input type="checkbox">Bond<button onclick="deleteListItem(this, 'inc-type')" style="width:auto; background:#ef4444; padding:1px 6px; font-size:11px; float:right;">X</button></li>
+                       <li><input type="checkbox">Interest<button onclick="deleteListItem(this, 'inc-type')" style="width:auto; background:#ef4444; padding:1px 6px; font-size:11px; float:right;">X</button></li>
+                       
+                </ul>
+            </div>
+            <div id="bank-analysis-box" style="display: none;">
+                             <div style="display: flex; gap: 5px; margin-bottom: 12px;">
+                                <input type="text" id="new-bank-input" placeholder="New Bank Name (e.g. Axis)">
+                                <button id="add-bank-btn" style="width: auto;">+ Add</button>
+                            </div>
+                        <h4>🏦 Bank Account Summary</h4>
+                        <div id="bank-cards-container"></div>
+                </div>
+        </div>
+
+
+         <div id="profile-screen" style="display: none;">
+        <h3>Profile & Settings</h3>
+        <div class="card" style="text-align: left;">
+            <h4> 👤Personal Info</h4>
+             <h3 id="profile-greeting" style="text-align: center; color: #1e3a8a; margin: 5px 0;">Hi, User!</h3>
+                <img id="profile-pic-preview" src="" style="width:75px; height:75px; border-radius:50%; background:#cbd5e1; object-fit:cover; display:block; margin: 10px auto;">
+                <input type="file" id="profile-pic-input" accept="image/*">
+                <input type="text" id="prof-name" placeholder="Full Name">
+                <input type="email" id="prof-email" placeholder="Email ID">
+                <button id="save-personal-btn">Save Info</button>
+
+         </div>
+
+    <!-- 2. Security Card -->
+    <div class="card" style="text-align: left;">
+        <h4>🔒 Security</h4>
+        <input type="text" id="sec-username" placeholder="Username">
+        <input type="password" id="sec-old-pass" placeholder="Current Password">
+        <input type="password" id="sec-new-pass" placeholder="New Password">
+        <select id="sec-question">
+            <option value="">-- Select Security Question --</option>
+            <option value="DOB">What is your Date of Birth</option>
+            <option value="school">What is your first school name?</option>
+            <option value="city">What is your birth city?</option>
+            <option value="nickname">What is your nick name</option>
+        </select>
+        <input type="text" id="sec-answer" placeholder="Security Answer">
+        <button id="save-security-btn">Update Security</button>
+    </div>
+
+    <!-- 3. Display Settings Card -->
+    <div class="card" style="text-align: left;">
+        <h4>🎨 Display Settings</h4>
+        <label>Font Style:</label>
+        <select id="font-style-select">
+            <option value="'Poppins', sans-serif">Poppins (Modern)</option>
+            <option value="'Roboto', sans-serif">Roboto (Clean)</option>
+            <option value="'Lora', serif">Lora (Elegant)</option>
+            <option value="'Playfair Display', serif">Playfair (Classic)</option>
+            <option value="'Courier Prime', monospace">Courier (Typewriter)</option>
+        </select>
+
+        <label>Font Size:</label>
+        <select id="font-size-select">
+            <option value="14px">Small</option>
+            <option value="16px" selected>Medium (Default)</option>
+            <option value="18px">Large</option>
+        </select>
+        
+        <label>Font Color:</label>
+            <input type="color" id="font-color-picker" value="#000000">
+
+        <label>App Background Color:</label>
+        <input type="color" id="bg-color-picker" value="#ffffff">
+    </div>
+    <div class="card" style="text-align: left;">
+         <h4>📥 Backup & Export (1-Year Data)</h4>
+         <button id="export-excel-btn" style="background-color: #217346;">Download Excel (.csv)</button>
+         <button id="export-pdf-btn" style="background-color: #b30b00;">Download PDF (.pdf)</button>
+    </div>
+
+    <!-- 4. Data Reset & Logout -->
+    <button id="reset-data-btn" style="background-color: #ff9800;">Reset All Entries</button>
+    <button id="logout-btn" style="background-color: #d9534f;">Logout</button>
+</div>
+
+        <nav class="bottom-nav" style="display: none;">
+            <button id="home-btn">Home</button>
+            <button id="budget-btn">Budget</button>
+            <button id="analysis-btn">Analysis</button>
+            <button id="profile-btn">Profile</button>
+
+        </nav>
+    </div>
+
+   
+    <script src="script.js"></script>
+</body>
